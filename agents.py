@@ -22,9 +22,6 @@ Rules that make everybody's answers identical:
   * Do not import anything outside the Python standard library.
 """
 
-import util
-
-
 # ----------------------------------------------------------------------
 # Q1: Q-values
 # ----------------------------------------------------------------------
@@ -36,8 +33,11 @@ def computeQValue(mdp, values, state, action, discount):
         Q(s, a) = sum over (s', p) in getTransitionStatesAndProbs(s, a) of
                   p * (R(s, a, s') + discount * values[s'])
     """
-    "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    total = 0.0
+    for successor, probability in mdp.getTransitionStatesAndProbs(state, action):
+        reward = mdp.getReward(state, action, successor)
+        total += probability * (reward + discount * values[successor])
+    return total
 
 
 # ----------------------------------------------------------------------
@@ -68,8 +68,16 @@ class ValueIterationAgent:
         change the old one while you are still using it). At the end,
         self.values must hold V_iterations.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        for _ in range(self.iterations):
+            # Keep self.values fixed until every state has been evaluated.
+            updated = {}
+            for state in self.values:
+                actions = self.mdp.getPossibleActions(state)
+                updated[state] = max(
+                    (self.getQValue(state, action) for action in actions),
+                    default=0.0,
+                )
+            self.values = updated
 
     def getValue(self, state):
         """The value of a state (after value iteration)."""
@@ -77,8 +85,7 @@ class ValueIterationAgent:
 
     def getQValue(self, state, action):
         """Q2: the Q-value of (state, action) computed from self.values."""
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return computeQValue(self.mdp, self.values, state, action, self.discount)
 
     def getPolicy(self, state):
         """
@@ -86,8 +93,9 @@ class ValueIterationAgent:
         with the highest Q-value (ties: the first in getPossibleActions).
         None for a terminal state.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        actions = self.mdp.getPossibleActions(state)
+        # max keeps the first action on ties.
+        return max(actions, key=lambda action: self.getQValue(state, action), default=None)
 
     def getAction(self, state):
         return self.getPolicy(state)
