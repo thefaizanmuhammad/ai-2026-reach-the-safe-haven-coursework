@@ -26,44 +26,29 @@ Try your answers with:   python run.py -a value -g ridge --answer 3a
 def question3a():
     """Thomas jumps into the canyon (any -10) as fast as he can: life out here is so bad
     that ending it now is better than anything else."""
-    discount = None
-    noise = None
-    livingReward = None
-    "*** YOUR CODE HERE ***"
-    return discount, noise, livingReward
+    # Another step costs more than falling.
+    return 0.9, 0.0, -20.0
 
 
 def question3b():
     """Thomas goes to the close Berg (+2) by the RISKY route along the edge."""
-    discount = None
-    noise = None
-    livingReward = None
-    "*** YOUR CODE HERE ***"
-    return discount, noise, livingReward
+    # Heavy discounting favors the nearby exit.
+    return 0.3, 0.0, 0.0
 
 
 def question3c():
     """Thomas goes to the far Safe Haven (+10) by the SAFE route."""
-    discount = None
-    noise = None
-    livingReward = None
-    "*** YOUR CODE HERE ***"
-    return discount, noise, livingReward
+    # Slipping into the canyon makes the detour worthwhile.
+    return 0.9, 0.2, 0.0
 
 
 def question3d():
     """Thomas goes to the far Safe Haven (+10) by the RISKY route along the edge."""
-    discount = None
-    noise = None
-    livingReward = None
-    "*** YOUR CODE HERE ***"
-    return discount, noise, livingReward
+    # Without slips the shortest path to +10 is reliable.
+    return 0.9, 0.0, 0.0
 
 
 def question3e():
     """Thomas never reaches any terminal cell: he stays out in the Scorch forever."""
-    discount = None
-    noise = None
-    livingReward = None
-    "*** YOUR CODE HERE ***"
-    return discount, noise, livingReward
+    # Continuing earns 2 per turn, worth 20 over an infinite horizon.
+    return 0.9, 0.0, 2.0
