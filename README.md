@@ -14,6 +14,18 @@ py -3.12 experiments.py
 
 The instructor examples check the Bellman calculation and value iteration. The additional tests check boundary cases, reference values and all five Ridge routes. Change 3c to 3a through 3e to inspect a different policy.
 
+## Reproduce the cave decision
+
+Use the same 100 updates for each discount so the only difference is how much the planner values future rewards.
+
+```powershell
+foreach ($discount in '0.1', '0.5', '0.9') {
+    py -3.12 run.py -a value -g run -d $discount -i 100
+}
+```
+
+The expected starting actions are **rest**, **run**, then **rest**. The [worked derivation](report.md#the-decision-changes-twice) explains both switches. The [PDF report](report.pdf) also covers the grid policies.
+
 ## Reading the results
 
 Each round in agents.py reads the previous values and writes a fresh dictionary. The policy looks one move ahead using the completed dictionary. Ties keep the first legal action.
